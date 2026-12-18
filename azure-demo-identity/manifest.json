@@ -1,0 +1,81 @@
+{
+  "manifest_version": 3,
+  "name": "Azure Demo Identity",
+  "version": "1.0.0",
+  "description": "Mask account names, tenant names and GUIDs in Azure, Intune and Microsoft Entra for training and presentations.",
+  "permissions": [
+    "storage"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Azure Demo Identity",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://portal.azure.com/*",
+        "https://preview.portal.azure.com/*",
+        "https://portal.azure.us/*",
+        "https://portal.azure.cn/*",
+        "https://intune.microsoft.com/*",
+        "https://intune.microsoft.us/*",
+        "https://endpoint.microsoft.com/*",
+        "https://entra.microsoft.com/*",
+        "https://entra.microsoft.us/*",
+        "https://entra.microsoftonline.cn/*",
+        "https://*.portal.azure.com/*",
+        "https://*.portal.azure.us/*",
+        "https://*.portal.azure.cn/*",
+        "https://*.hosting.portal.azure.net/*",
+        "https://*.hosting-ms.portal.azure.net/*",
+        "https://*.reactblade.portal.azure.net/*",
+        "https://*.ext.azure.com/*",
+        "https://*.aad.azure.com/*",
+        "https://ad.azure.com/*",
+        "https://*.entra.microsoft.com/*",
+        "https://*.entra.microsoft.us/*",
+        "https://*.intune.microsoft.com/*",
+        "https://*.intune.microsoft.us/*"
+      ],
+      "js": [
+        "id-core.js",
+        "id-mask.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_origin_as_fallback": true
+    },
+    {
+      "matches": [
+        "https://portal.azure.com/*",
+        "https://preview.portal.azure.com/*",
+        "https://portal.azure.us/*",
+        "https://portal.azure.cn/*",
+        "https://intune.microsoft.com/*",
+        "https://intune.microsoft.us/*",
+        "https://endpoint.microsoft.com/*",
+        "https://entra.microsoft.com/*",
+        "https://entra.microsoft.us/*",
+        "https://entra.microsoftonline.cn/*"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ]
+}

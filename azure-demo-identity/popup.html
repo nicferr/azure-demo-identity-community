@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Azure Demo Identity</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" width="40" height="40" alt="">
+    <div><h1>Azure Demo Identity</h1><p>Privacy for training and demos</p></div>
+  </header>
+  <main>
+    <form id="settings">
+      <label class="toggle"><span><strong>Demo mode</strong><small>Mask identities and IDs in Azure, Intune and Entra</small></span><input id="enabled" type="checkbox" role="switch" aria-label="Demo mode"></label>
+      <label for="username">Display name</label>
+      <input id="username" type="text" maxlength="100" required autocomplete="off">
+      <label for="tenant">Tenant</label>
+      <input id="tenant" type="text" maxlength="100" required autocomplete="off">
+      <div class="preview"><span>Preview</span><div><strong id="preview-user"></strong><small id="preview-tenant"></small></div></div>
+      <fieldset class="ids">
+        <legend>Identifiers</legend>
+        <label for="idMode">Masking mode</label>
+        <select id="idMode">
+          <option value="total">Full masking (xxxx)</option>
+          <option value="fake">Fake GUIDs</option>
+          <option value="blur">Blur (3 px)</option>
+        </select>
+        <p class="id-example" id="idExample">xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx</p>
+        <label class="id-switch"><span>Subscription ID</span><input id="maskSubscription" type="checkbox" role="switch"></label>
+        <label class="id-switch"><span>Tenant ID / Directory ID</span><input id="maskTenant" type="checkbox" role="switch"></label>
+        <label class="id-switch"><span>Mask all GUIDs<small>Includes object IDs and other unrecognized IDs</small></span><input id="maskAllGuids" type="checkbox" role="switch"></label>
+        <details><summary>Add known IDs (optional)</summary>
+          <p>For IDs that are not recognized automatically, enter one or more GUIDs separated by spaces or commas.</p>
+          <label for="manualSubscription">Subscription ID</label>
+          <textarea id="manualSubscription" rows="2" spellcheck="false" autocomplete="off"></textarea>
+          <label for="manualTenant">Tenant ID / Directory ID</label>
+          <textarea id="manualTenant" rows="2" spellcheck="false" autocomplete="off"></textarea>
+        </details>
+      </fieldset>
+      <div class="actions"><button type="submit">Save settings</button><button type="button" class="secondary" id="reset">Reset</button></div>
+      <p role="status" id="status"></p>
+    </form>
+    <p class="note">Changes only how the portals look. Your actual account, tenant and permissions remain unchanged.</p>
+  </main>
+</body>
+</html>

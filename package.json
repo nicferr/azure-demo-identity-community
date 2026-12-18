@@ -1,0 +1,12 @@
+{
+  "name": "azure-demo-identity",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dependency-free regression tests for Azure Demo Identity",
+  "scripts": {
+    "test": "node tests/test-id-core.cjs && node tests/test-id-dom.cjs && node tests/test-id-frame-shadow.cjs && node tests/test-id-blur.cjs && node tests/test-logic.cjs && node tests/test-entra-fallback.cjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,4 @@
+/* Reduce the risk of displaying real names while the portal loads. */
+html:not([data-adi-disabled]) :is(.fxs-avatarmenu-username,.fxs-avatarmenu-tenant):not([data-adi-masked]) {
+  visibility: hidden !important;
+}
